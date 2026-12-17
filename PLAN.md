@@ -55,7 +55,7 @@ tests/slow/install_check.py
 - Produces: `sync_text(current: str, body: str) -> str`(표시가 잘못되면 `ValueError`), `main() -> int`(항상 0)
 - 표시: `<!-- claude-kit:guidelines start -->`, `<!-- claude-kit:guidelines end -->`
 
-- [ ] **Step 1: 실패하는 테스트 작성.** `START`, `END`는 위 표시, `BLOCK = f"{START}\n규칙\n{END}\n"`
+- [x] **Step 1: 실패하는 테스트 작성.** `START`, `END`는 위 표시, `BLOCK = f"{START}\n규칙\n{END}\n"`
 
 ```python
 def test_empty(self):        self.assertEqual(sync_text("", "규칙\n"), BLOCK)
@@ -74,13 +74,13 @@ def test_broken_markers(self):
   - `test_run_twice_does_not_write`: 두 번째 실행 뒤 `st_mtime_ns`가 같음
   - `test_run_broken_marker_keeps_bytes`: 파일 바이트가 그대로, 종료 코드 0, stdout에 `표시 구역`이 있음
   - `test_no_autowork`: `guidelines.md`에 `autowork`가 없음
-- [ ] **Step 2: 실패 확인.** `python -m unittest tests.test_guidelines` → import 오류
-- [ ] **Step 3: 구현.**
+- [x] **Step 2: 실패 확인.** `python -m unittest tests.test_guidelines` → import 오류
+- [x] **Step 3: 구현.**
   - `guidelines.md`: `SETUP/config/CLAUDE.global.md`에서 문장 ```/autowork` 중에는 아래를 모두 만족하면 바로 병합한다.``만 뺀다. 나머지는 같다.
   - 바이트로 읽고 쓴다. 기존 파일이 CRLF면 구역도 CRLF로 쓴다. 같은 폴더의 임시 파일에 쓴 뒤 `os.replace`로 바꾼다. UTF-8로 읽을 수 없거나 쓰기에 실패하면 원본을 두고 stdout에 한 줄로 알린다.
   - 훅: SessionStart, matcher `startup|clear`, `python "${CLAUDE_PLUGIN_ROOT}/scripts/sync_guidelines.py"`, timeout 10
-- [ ] **Step 4: 통과 확인.** 같은 명령 → OK
-- [ ] **Step 5: 커밋.** `feat: guidelines 플러그인`
+- [x] **Step 4: 통과 확인.** 같은 명령 → OK
+- [x] **Step 5: 커밋.** `feat: guidelines 플러그인`
 
 ### Task 2: statusline 플러그인
 
@@ -89,13 +89,13 @@ def test_broken_markers(self):
 **Interfaces:**
 - Produces: 훅 실행 뒤 `<설정 폴더>/plugins/data/statusline-claude-kit/statusline-command.sh`가 있음 (`CLAUDE_PLUGIN_DATA`가 이 폴더. 폴더 이름 규칙은 `<플러그인>-<마켓플레이스>`)
 
-- [ ] **Step 1: 테스트 작성.** 기존 6개에 더함. hooks.json의 `command`를 읽어 Git Bash로 실행한다(두 변수에 공백이 든 경로를 준다).
+- [x] **Step 1: 테스트 작성.** 기존 6개에 더함. hooks.json의 `command`를 읽어 Git Bash로 실행한다(두 변수에 공백이 든 경로를 준다).
   - `test_hook_copies_script`: 데이터 폴더가 없어도 만들어지고, 복사본 바이트가 원본과 같음
   - `test_hook_updates_old_copy`: 다른 내용의 복사본이 원본으로 바뀜
-- [ ] **Step 2: 실패 확인.** `python -m unittest tests.test_statusline`
-- [ ] **Step 3: 구현.** `SETUP/config/statusline-command.sh`를 그대로 옮긴다. 훅: SessionStart, matcher `startup|clear`, `mkdir -p`와 `cp`를 쓰는 한 줄, timeout 10. `.gitattributes`에 `*.sh text eol=lf`
-- [ ] **Step 4: 통과 확인.** 8개 OK
-- [ ] **Step 5: 커밋.** `feat: statusline 플러그인`
+- [x] **Step 2: 실패 확인.** `python -m unittest tests.test_statusline`
+- [x] **Step 3: 구현.** `SETUP/config/statusline-command.sh`를 그대로 옮긴다. 훅: SessionStart, matcher `startup|clear`, `mkdir -p`와 `cp`를 쓰는 한 줄, timeout 10. `.gitattributes`에 `*.sh text eol=lf`
+- [x] **Step 4: 통과 확인.** 8개 OK
+- [x] **Step 5: 커밋.** `feat: statusline 플러그인`
 
 ### Task 3: settings 플러그인 (설정 도우미)
 
@@ -117,7 +117,7 @@ def test_broken_markers(self):
 | `autoUpdate:karpathy-skills` | 레포 `forrestchang/andrej-karpathy-skills` |
 | `statusLine` | `{"type":"command","command":"bash \"<설정 폴더>/plugins/data/statusline-claude-kit/statusline-command.sh\"","refreshInterval":30}` (기본 설정 폴더면 `$HOME/.claude`로 적음) |
 
-- [ ] **Step 1: 실패하는 테스트 작성** (임시 `CLAUDE_CONFIG_DIR`, 명령으로 실행)
+- [x] **Step 1: 실패하는 테스트 작성** (임시 `CLAUDE_CONFIG_DIR`, 명령으로 실행)
   - `test_list_does_not_write`: settings.json이 없을 때 list는 8개를 내고 파일을 만들지 않음
   - `test_apply_only_chosen`: `{"model":"opus","theme":"light","env":{"A":"1"}}`에 `apply effortLevel` → 기존 값에 `"effortLevel":"xhigh"`만 더해짐
   - `test_model_settings_merge`: 목록에 없는 모델의 설정은 남고, 목록의 모델만 추천 값이 됨
@@ -126,22 +126,22 @@ def test_broken_markers(self):
   - `test_broken_json`: 내용이 `{`이면 list·apply 모두 종료 코드 1, 파일 그대로
   - `test_unknown_id`: `apply model nope` → 종료 코드 1, `model`도 쓰지 않음
   - `test_backup`: apply 뒤 `settings.json.claude-kit.bak`이 쓰기 전 바이트와 같음
-- [ ] **Step 2: 실패 확인.** `python -m unittest tests.test_settings_tool`
-- [ ] **Step 3: `settings_tool.py` 구현.** 모든 id와 값을 먼저 검사한 뒤 한 번에 쓴다. 키 순서를 유지하고 들여쓰기 2칸, `ensure_ascii=False`, 임시 파일 뒤 `os.replace`
-- [ ] **Step 4: `skills/apply/SKILL.md` 작성.** 순서: `list` 실행 → 지금 값과 추천 값을 표로 보여 줌 → AskUserQuestion(여러 개 선택, 질문당 4개씩)으로 고르게 함(`same`이면 빼고, 아무것도 안 고르면 끝) → 고른 id만 `apply` → 바뀐 것과 백업 위치를 알림. settings.json을 직접 고치지 않는다고 적는다. 스크립트 경로는 `${CLAUDE_PLUGIN_ROOT}/scripts/settings_tool.py`
-- [ ] **Step 5: 통과 확인** 후 커밋. `feat: settings 플러그인`
+- [x] **Step 2: 실패 확인.** `python -m unittest tests.test_settings_tool`
+- [x] **Step 3: `settings_tool.py` 구현.** 모든 id와 값을 먼저 검사한 뒤 한 번에 쓴다. 키 순서를 유지하고 들여쓰기 2칸, `ensure_ascii=False`, 임시 파일 뒤 `os.replace`
+- [x] **Step 4: `skills/apply/SKILL.md` 작성.** 순서: `list` 실행 → 지금 값과 추천 값을 표로 보여 줌 → AskUserQuestion(여러 개 선택, 질문당 4개씩)으로 고르게 함(`same`이면 빼고, 아무것도 안 고르면 끝) → 고른 id만 `apply` → 바뀐 것과 백업 위치를 알림. settings.json을 직접 고치지 않는다고 적는다. 스크립트 경로는 `${CLAUDE_PLUGIN_ROOT}/scripts/settings_tool.py`
+- [x] **Step 5: 통과 확인** 후 커밋. `feat: settings 플러그인`
 
 ### Task 4: eli5와 ui-ux-pro-max 플러그인
 
 **Files:** Create `plugins/eli5/*`, `plugins/ui-ux-pro-max/*`, Test `tests/test_repo.py`
 
-- [ ] **Step 1: 테스트 작성** (`tests/test_repo.py`)
+- [x] **Step 1: 테스트 작성** (`tests/test_repo.py`)
   - `test_ui_search_runs`: `python scripts/search.py "keyboard focus modal" --domain ux`를 스킬 폴더에서 실행 → 종료 코드 0, 출력이 비어 있지 않음
   - `test_ui_license`: `plugins/ui-ux-pro-max/LICENSE`에 `MIT License`가 있음
   - `test_no_private_info`: git이 추적하는 모든 텍스트 파일에 환경 변수 `USERNAME` 값(대소문자 무시)과 `git config user.email` 값이 없고, 정규식 `[A-Za-z]:[\\/]+Users[\\/]+\w`에 걸리는 것이 없음. 실패 메시지에는 파일 이름만 적음. 외부 복사본의 예시가 정규식에 걸리면 그 파일만 예외로 적고 이유를 남김
-- [ ] **Step 2: 실패 확인.** `python -m unittest tests.test_repo`
-- [ ] **Step 3: 파일 옮기기.** eli5는 `SETUP/skills/eli5/SKILL.md` 그대로. ui-ux-pro-max는 `nextlevelbuilder/ui-ux-pro-max-skill`의 커밋 `10228aa6ab781b803a3f3fe9e47c19344376d728`에서 `.claude/skills/ui-ux-pro-max`와 `LICENSE`만 받는다. `plugin.json`의 설명에 원본 주소와 커밋을 적는다. `.gitignore`에 `__pycache__/`
-- [ ] **Step 4: 통과 확인** 후 커밋. `feat: eli5, ui-ux-pro-max 플러그인`
+- [x] **Step 2: 실패 확인.** `python -m unittest tests.test_repo`
+- [x] **Step 3: 파일 옮기기.** eli5는 `SETUP/skills/eli5/SKILL.md` 그대로. ui-ux-pro-max는 `nextlevelbuilder/ui-ux-pro-max-skill`의 커밋 `10228aa6ab781b803a3f3fe9e47c19344376d728`에서 `.claude/skills/ui-ux-pro-max`와 `LICENSE`만 받는다. `plugin.json`의 설명에 원본 주소와 커밋을 적는다. `.gitignore`에 `__pycache__/`
+- [x] **Step 4: 통과 확인** 후 커밋. `feat: eli5, ui-ux-pro-max 플러그인`
 
 ### Task 5: 마켓플레이스, 묶음, README
 
@@ -153,21 +153,21 @@ def test_broken_markers(self):
 - `allowCrossMarketplaceDependenciesOn`: `superpowers-marketplace`, `karpathy-skills`, `claude-plugins-official`, `knowledge-work-plugins`
 - `progress-panel` 소스: `{"source":"github","repo":"tmdekd/cc-progress-panel"}`
 
-- [ ] **Step 1: 빠른 테스트 추가.** `test_bundles`: 두 묶음의 dependencies가 위 목록과 정확히 같음. `test_marketplace`: 플러그인이 `plugins/`의 폴더 7개와 `progress-panel`이고 허용 목록이 위와 같음
-- [ ] **Step 2: 느린 테스트 작성.** 임시 `CLAUDE_CONFIG_DIR`을 쓰고 `CLAUDE_CODE_PLUGIN_DIRS`를 뺀 환경에서, README의 등록 명령과 같은 순서로 실행한다(claude-kit만 로컬 경로).
+- [x] **Step 1: 빠른 테스트 추가.** `test_bundles`: 두 묶음의 dependencies가 위 목록과 정확히 같음. `test_marketplace`: 플러그인이 `plugins/`의 폴더 7개와 `progress-panel`이고 허용 목록이 위와 같음
+- [x] **Step 2: 느린 테스트 작성.** 임시 `CLAUDE_CONFIG_DIR`을 쓰고 `CLAUDE_CODE_PLUGIN_DIRS`를 뺀 환경에서, README의 등록 명령과 같은 순서로 실행한다(claude-kit만 로컬 경로).
   - `claude plugin validate`가 마켓플레이스와 플러그인 7개에서 종료 코드 0
   - `kit-core` 설치 → `@inline`·`@builtin`을 뺀 목록이 묶음 자신 + 12개이고 모두 `enabled`, 오류 없음
   - 새 임시 폴더에 `kit` 설치 → `kit` + `kit-core` + 17개, 모두 `enabled`
-- [ ] **Step 3: 실패 확인** 후 매니페스트 3개 작성
-- [ ] **Step 4: README 작성** (개조식, 짧게)
+- [x] **Step 3: 실패 확인** 후 매니페스트 3개 작성
+- [x] **Step 4: README 작성** (개조식, 짧게)
   1. 필요한 것: Windows, Claude Code, Git Bash, jq, Python 3 (`winget` 명령 포함)
   2. 설치: `claude plugin marketplace add` 4줄(`obra/superpowers-marketplace`, `forrestchang/andrej-karpathy-skills`, `anthropics/claude-plugins-official`, `tmdekd/claude-kit`) → `claude plugin install kit-core@claude-kit`. `kit`은 `anthropics/knowledge-work-plugins` 등록을 더하고 `kit@claude-kit`. 그다음 새 세션 → `/settings:apply` → 다시 새 세션
   3. 두 세트의 차이와 낱개 설치 예. `kit`에는 외부 서비스 연결 36개(중복 포함)가 들어오고, 세트로 깐 것은 하나만 끌 수 없음
   4. `guidelines`가 하는 일: `~/.claude/CLAUDE.md`의 표시 구역을 고치며, 받는 사람의 Claude도 한국어 답변·Git·계획 규칙을 따름. 지우는 방법(플러그인 제거 뒤 표시 구역 삭제)
   5. 문제 해결: `Dependency ... is not installed` → 마켓플레이스 등록 뒤 묶음 다시 설치
   6. "옛 claude-setup 세팅에서 옮기기": 설계의 순서 1~5와 "지울 것" 그대로. Claude에게 붙여 넣을 한 줄 포함. 지우기 전에 목록을 보여 주고 확인받게 함. 옛 지침은 표시 구역 밖에 있는 같은 내용만 지우고, 직접 더한 내용은 남김
-- [ ] **Step 5: 통과 확인.** 빠른 테스트 전체 OK, 느린 테스트 종료 코드 0
-- [ ] **Step 6: 커밋** 후 `/code-review medium develop...HEAD`와 `/security-review`. 실제 문제를 고치고 사용자 승인을 받아 develop에 `--no-ff`로 병합. ROADMAP 1단계 완료
+- [x] **Step 5: 통과 확인.** 빠른 테스트 전체 OK, 느린 테스트 종료 코드 0
+- [x] **Step 6: 커밋** 후 `/code-review medium develop...HEAD`와 `/security-review`. 실제 문제를 고치고 사용자 승인을 받아 develop에 `--no-ff`로 병합. ROADMAP 1단계 완료
 
 ### Task 6: cc-progress-panel 기록에서 PC 경로 지우기
 
