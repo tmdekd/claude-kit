@@ -1,0 +1,4 @@
+{
+  "name": "statusline",
+  "description": "모델, 폴더, 브랜치, 컨텍스트, 사용량을 보여 주는 상태줄. /settings:apply로 연결합니다"
+}

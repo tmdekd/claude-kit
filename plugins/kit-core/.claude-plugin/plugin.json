@@ -1,0 +1,18 @@
+{
+  "name": "kit-core",
+  "description": "기본 세트: 지침, 설정 도우미, 상태줄, 진행 패널, 스킬 등 12개를 한 번에 설치합니다",
+  "dependencies": [
+    "guidelines",
+    "settings",
+    "statusline",
+    "eli5",
+    "ui-ux-pro-max",
+    "progress-panel",
+    "superpowers@superpowers-marketplace",
+    "andrej-karpathy-skills@karpathy-skills",
+    "mattpocock-skills@claude-plugins-official",
+    "frontend-design@claude-plugins-official",
+    "commit-commands@claude-plugins-official",
+    "security-guidance@claude-plugins-official"
+  ]
+}

@@ -1,0 +1,50 @@
+{
+  "name": "claude-kit",
+  "owner": {
+    "name": "tmdekd"
+  },
+  "description": "Claude Code 세팅 모음 (Windows)",
+  "allowCrossMarketplaceDependenciesOn": [
+    "superpowers-marketplace",
+    "karpathy-skills",
+    "claude-plugins-official",
+    "knowledge-work-plugins"
+  ],
+  "plugins": [
+    {
+      "name": "kit-core",
+      "source": "./plugins/kit-core"
+    },
+    {
+      "name": "kit",
+      "source": "./plugins/kit"
+    },
+    {
+      "name": "guidelines",
+      "source": "./plugins/guidelines"
+    },
+    {
+      "name": "settings",
+      "source": "./plugins/settings"
+    },
+    {
+      "name": "statusline",
+      "source": "./plugins/statusline"
+    },
+    {
+      "name": "eli5",
+      "source": "./plugins/eli5"
+    },
+    {
+      "name": "ui-ux-pro-max",
+      "source": "./plugins/ui-ux-pro-max"
+    },
+    {
+      "name": "progress-panel",
+      "source": {
+        "source": "github",
+        "repo": "tmdekd/cc-progress-panel"
+      }
+    }
+  ]
+}

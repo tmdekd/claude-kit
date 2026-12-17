@@ -1,0 +1,4 @@
+{
+  "name": "settings",
+  "description": "추천 설정을 보여 주고, 고른 항목만 settings.json에 적용합니다 (/settings:apply)"
+}
