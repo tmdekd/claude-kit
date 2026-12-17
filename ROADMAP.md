@@ -1,0 +1,11 @@
+# 로드맵
+
+설계: [docs/superpowers/specs/2026-12-11-claude-kit-marketplace-design.md](docs/superpowers/specs/2026-12-11-claude-kit-marketplace-design.md)
+
+| 단계 | 내용 | 상태 |
+|---|---|---|
+| 1 | 플러그인·묶음·README 만들기 (PLAN.md Task 1~5) | 완료 |
+| 2 | cc-progress-panel 기록에서 PC 경로 지우기 (Task 6) | 완료 |
+| 3 | main 배포와 첫 PC 옮기기 (Task 7) | 예정 |
+| 4 | 나머지 PC 옮기기 (사용자, README 절차) | 예정 |
+| 5 | claude-setup 레포 삭제 (사용자, 4단계가 모두 끝난 뒤) | 예정 |
