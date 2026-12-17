@@ -96,18 +96,22 @@ Claude Code에 붙여 넣기:
 https://github.com/tmdekd/claude-kit README의 "옛 claude-setup 세팅에서 옮기기" 절을 따라 이 PC를 옮겨줘.
 ```
 
-Claude가 따를 순서 (지우는 것은 새것이 동작한 뒤에 함):
+Claude가 따를 순서:
 
 1. `~/.claude/settings.json`, `~/.claude/CLAUDE.md`와 아래 "지울 것"을 `~/backup/claude-kit-migration-<날짜>/`에 복사
 2. 위 "설치" 1번대로 `kit-core` 설치. `claude plugin list`에 `engineering`, `data`, `design`, `productivity`, `cowork-plugin-management`가 `@synced`로 없으면 `kit` 설치
-3. 사용자가 새 세션을 열고 `/settings:apply`에서 상태줄 연결을 고름
-4. 지울 목록을 사용자에게 보여 주고 확인받은 뒤 삭제
-5. 사용자가 새 세션을 열어 스킬, 지침, 패널, 상태줄이 한 번씩만 보이는지 확인
+3. `~/.claude/CLAUDE.md`의 옛 전역 지침을 새 지침으로 교체 (지침이 두 벌이 되지 않게 바로 함)
+   - [새 지침](plugins/guidelines/guidelines.md)과 같은 내용과 조금 다른 옛 문장(`/autowork`, `ui-ux-pro-max` 이름)만 지우고, 직접 더한 내용은 남김
+   - `claude plugin list --json`에서 `guidelines@claude-kit`의 `installPath`를 찾아 `python "<installPath>/scripts/sync_guidelines.py"` 실행
+   - 표시 구역이 하나만 있고, 직접 더한 내용이 남아 있는지 확인
+4. `settings.json`의 `env.CLAUDE_CODE_PLUGIN_DIRS`에서 `~/.claude/mods/progress-panel`만 뺌. 남는 폴더가 없으면 키를 지움 (옛 패널이 켜져 있으면 새 패널이 가려짐)
+5. 사용자가 새 세션을 열고 `/settings:apply`에서 상태줄 연결을 고름
+6. 사용자가 새 세션을 열어 지침, 패널, 상태줄, `/eli5:eli5`가 동작하는지 확인. 문제가 있으면 백업한 파일로 되돌림
+7. 지울 목록을 사용자에게 보여 주고 확인받은 뒤 삭제. 새 세션에서 스킬이 한 번씩만 보이는지 확인
 
 지울 것:
 
 - `~/.claude/skills/`의 `eli5`, `autowork`, `ui-ux-pro-max`
-- `~/.claude/mods/progress-panel`과 `settings.json`의 `env.CLAUDE_CODE_PLUGIN_DIRS` (다른 폴더도 적혀 있으면 이 폴더만 뺌)
+- `~/.claude/mods/progress-panel`
 - `~/.claude/setup-sync-check.py`, `~/.claude/claude-setup-path`, `settings.json`의 `hooks.SessionStart` 중 `setup-sync-check.py`를 부르는 것
 - `~/.claude/statusline-command.sh` (`statusLine`이 새 경로로 바뀐 것을 확인한 뒤)
-- `~/.claude/CLAUDE.md`의 표시 구역 밖에 남은 옛 전역 지침. 표시 구역과 같은 내용과 조금 다른 옛 문장(`/autowork`, `ui-ux-pro-max` 이름)만 지우고, 직접 더한 내용은 남김
