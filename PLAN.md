@@ -173,16 +173,16 @@ def test_broken_markers(self):
 
 되돌리기 어려운 작업이다. 이 레포에 한해 force push를 허용받았다(2026-12-17). push 직전에 결과를 보여 주고 한 번 더 확인받는다.
 
-- [ ] **Step 1: 시작 상태 확인.** 로컬 클론 `../cc-progress-panel`에 커밋·push하지 않은 것과 stash가 있는지 본다. 있으면 멈추고 묻는다
-- [ ] **Step 2: 백업.** `git clone --mirror`로 받고 `git bundle create`로 `~/backup/cc-progress-panel-<날짜>.bundle`을 만든 뒤 `git bundle verify` 통과
-- [ ] **Step 3: 새 mirror 클론에서 다시 쓰기.** 임시 가상환경에 `git-filter-repo`를 설치해 쓴다. `--replace-text`와 `--replace-message`로 Windows 계정 이름을 대소문자 구분 없이 `USER`로 바꾼다. 작성자 정보는 바꾸지 않는다. 계정 이름이 든 규칙 파일은 임시 폴더에만 둔다
-- [ ] **Step 4: 검사**
+- [x] **Step 1: 시작 상태 확인.** 로컬 클론 `../cc-progress-panel`에 커밋·push하지 않은 것과 stash가 있는지 본다. 있으면 멈추고 묻는다
+- [x] **Step 2: 백업.** `git clone --mirror`로 받고 `git bundle create`로 `~/backup/cc-progress-panel-<날짜>.bundle`을 만든 뒤 `git bundle verify` 통과
+- [x] **Step 3: 새 mirror 클론에서 다시 쓰기.** 임시 가상환경에 `git-filter-repo`를 설치해 쓴다. `--replace-text`와 `--replace-message`로 Windows 계정 이름을 대소문자 구분 없이 `USER`로 바꾼다. 작성자 정보는 바꾸지 않는다. 계정 이름이 든 규칙 파일은 임시 폴더에만 둔다
+- [x] **Step 4: 검사**
   - 모든 ref의 모든 커밋 내용과 메시지에 계정 이름이 0건
   - 브랜치 이름 목록과 브랜치별 커밋 수가 전과 같음
   - main의 파일 차이가 계획 문서 5개의 8줄뿐
   - main에서 플러그인 `claude plugin validate` 종료 코드 0
-- [ ] **Step 5: 사용자 확인 후** 브랜치만 `--force`로 push. push 직전 원격 ref가 백업과 같은지 확인하고, 다르면 멈춘다
-- [ ] **Step 6: 새로 받은 클론에서 Step 4를 다시 확인.** 로컬 클론은 이름을 바꿔 남기고 새로 받는다. ROADMAP 2단계 완료
+- [x] **Step 5: 사용자 확인 후** 브랜치만 `--force`로 push. push 직전 원격 ref가 백업과 같은지 확인하고, 다르면 멈춘다
+- [x] **Step 6: 새로 받은 클론에서 Step 4를 다시 확인.** 로컬 클론은 이름을 바꿔 남기고 새로 받는다. ROADMAP 2단계 완료
 
 ### Task 7: 배포와 첫 PC 옮기기
 
