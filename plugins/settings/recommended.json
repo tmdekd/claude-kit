@@ -1,0 +1,55 @@
+[
+  {
+    "id": "model",
+    "label": "기본 모델",
+    "value": "sonnet"
+  },
+  {
+    "id": "effortLevel",
+    "label": "기본 노력",
+    "value": "xhigh"
+  },
+  {
+    "id": "modelSettings",
+    "label": "모델별 노력과 자동 압축 크기",
+    "value": {
+      "claude-opus-5-5": {
+        "effortLevel": "high",
+        "autoCompactWindow": 400000
+      },
+      "claude-fable-5-2": {
+        "effortLevel": "xhigh",
+        "autoCompactWindow": "auto"
+      },
+      "claude-sonnet-5-5": {
+        "effortLevel": "xhigh",
+        "autoCompactWindow": 400000
+      }
+    }
+  },
+  {
+    "id": "advisorModel",
+    "label": "조언 모델",
+    "value": "opus"
+  },
+  {
+    "id": "autoUpdate:claude-kit",
+    "label": "claude-kit 자동 업데이트",
+    "value": "tmdekd/claude-kit"
+  },
+  {
+    "id": "autoUpdate:superpowers-marketplace",
+    "label": "superpowers-marketplace 자동 업데이트",
+    "value": "obra/superpowers-marketplace"
+  },
+  {
+    "id": "autoUpdate:karpathy-skills",
+    "label": "karpathy-skills 자동 업데이트",
+    "value": "forrestchang/andrej-karpathy-skills"
+  },
+  {
+    "id": "statusLine",
+    "label": "상태줄 연결",
+    "value": null
+  }
+]
