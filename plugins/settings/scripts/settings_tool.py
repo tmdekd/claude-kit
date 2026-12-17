@@ -21,6 +21,9 @@ def load() -> dict:
     for key in ("modelSettings", "extraKnownMarketplaces"):
         if not isinstance(data.get(key, {}), dict):
             raise ValueError(f"{key} 값이 객체가 아님")
+        for name, entry in data.get(key, {}).items():
+            if not isinstance(entry, dict):
+                raise ValueError(f"{key}의 {name} 값이 객체가 아님")
     return data
 
 
@@ -33,7 +36,8 @@ def target(settings: dict, item: dict) -> tuple[dict, str, object]:
         entry = settings.setdefault("extraKnownMarketplaces", {}).setdefault(name, source)
         return entry, "autoUpdate", True
     if item_id == "modelSettings":
-        value = {**settings.get("modelSettings", {}), **value}
+        mine = settings.get("modelSettings", {})
+        value = {**mine, **{name: {**mine.get(name, {}), **new} for name, new in value.items()}}
     elif item_id == "statusLine":
         base = CONFIG.as_posix() if os.environ.get("CLAUDE_CONFIG_DIR") else "$HOME/.claude"
         value = {"type": "command", "command": f'bash "{base}/{STATUSLINE}"', "refreshInterval": 30}

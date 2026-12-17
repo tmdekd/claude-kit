@@ -1,5 +1,6 @@
 """CLAUDE.md 안의 표시 구역만 guidelines.md 내용으로 맞춘다. 구역 밖은 바꾸지 않는다."""
 
+import json
 import os
 import sys
 from pathlib import Path
@@ -23,6 +24,11 @@ def sync_text(current: str, body: str) -> str:
     return current[:start] + block + current[end + len(END):].removeprefix(nl)
 
 
+def warn(reason: str) -> None:
+    """사용자 화면에 보이는 훅 출력. 그냥 출력하면 Claude에게만 전달된다."""
+    print(json.dumps({"systemMessage": f"claude-kit 지침을 넣지 못함: {reason}"}, ensure_ascii=False))
+
+
 def main() -> int:
     sys.stdout.reconfigure(encoding="utf-8")
     config = Path(os.environ.get("CLAUDE_CONFIG_DIR") or Path.home() / ".claude")
@@ -37,10 +43,10 @@ def main() -> int:
             tmp.write_bytes(updated.encode("utf-8"))
             os.replace(tmp, target)
     except UnicodeDecodeError:
-        print(f"claude-kit 지침을 넣지 못함: {target} 파일이 UTF-8이 아님")
+        warn(f"{target} 파일이 UTF-8이 아님")
     except (OSError, ValueError) as error:
         tmp.unlink(missing_ok=True)
-        print(f"claude-kit 지침을 넣지 못함: {error} ({target})")
+        warn(f"{error} ({target})")
     return 0
 
 

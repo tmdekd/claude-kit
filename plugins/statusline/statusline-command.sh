@@ -13,7 +13,7 @@
 input=$(cat)
 
 # ── 필드 추출 (jq 1회, 빈 값이 유지되도록 공백이 아닌 구분자 \x1f 사용) ──
-settings="$HOME/.claude/settings.json"
+settings="${CLAUDE_CONFIG_DIR:-$HOME/.claude}/settings.json"
 [ -f "$settings" ] || settings=/dev/null
 IFS=$'\x1f' read -r model effort workspace_dir git_worktree git_branch context_pct tok_in tok_max rl_5h rl_7d acw reset_5h reset_7d <<< "$(
   jq -r --rawfile cfg "$settings" '($cfg | fromjson? // {}) as $s

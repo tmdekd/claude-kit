@@ -76,6 +76,17 @@ class SharedRateLimitTest(unittest.TestCase):
         self.assertEqual(line, "5h 20%  ·  7d 40%")
 
 
+class ConfigDirTest(unittest.TestCase):
+    def test_reads_settings_in_config_dir(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            (Path(tmp) / "settings.json").write_text('{"autoCompactWindow": 400000}')
+            data = {"model": {"display_name": "M"}, "cwd": tmp, "context_window": {"total_input_tokens": 8200}}
+            env = dict(os.environ, HOME=str(Path(tmp) / "home"), CLAUDE_CONFIG_DIR=tmp)
+            out = subprocess.run([BASH, str(SCRIPT)], input=json.dumps(data), env=env,
+                                 capture_output=True, text=True, encoding="utf-8", check=True).stdout
+        self.assertIn("8k/400k", out)
+
+
 class CopyHookTest(unittest.TestCase):
     def setUp(self):
         tmp = tempfile.TemporaryDirectory()
@@ -96,11 +107,21 @@ class CopyHookTest(unittest.TestCase):
         self.run_hook()
         self.assertEqual(self.copy.read_bytes(), SCRIPT.read_bytes())
 
+    def test_hook_keeps_same_copy(self):
+        # 다른 창이 쓰는 중일 수 있으므로 같으면 건드리지 않는다
+        self.run_hook()
+        first = self.copy.stat().st_mtime_ns
+        self.run_hook()
+        self.assertEqual(self.copy.stat().st_mtime_ns, first)
+
     def test_hook_updates_old_copy(self):
         self.data.mkdir(parents=True)
         self.copy.write_text("old")
+        old_file = self.copy.stat().st_ino
         self.run_hook()
         self.assertEqual(self.copy.read_bytes(), SCRIPT.read_bytes())
+        self.assertNotEqual(self.copy.stat().st_ino, old_file)  # 제자리에 덮어쓰지 않고 바꿔치기
+        self.assertEqual(list(self.data.iterdir()), [self.copy])
 
 
 if __name__ == "__main__":

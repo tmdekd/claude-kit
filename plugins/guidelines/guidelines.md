@@ -39,7 +39,7 @@
 ## 코드
 
 - 코드를 쓰거나 고치거나 검토할 때는 Skill 도구로 `andrej-karpathy-skills:karpathy-guidelines`를 불러 따른다.
-- 프로젝트의 화면(UI)을 새로 만들거나 디자인을 크게 바꿀 때는 Skill 도구로 `ui-ux-pro-max`와 `frontend-design:frontend-design`을 함께 불러 따른다. 프로젝트에 이미 정한 디자인이 있으면 그것을 먼저 따른다.
+- 프로젝트의 화면(UI)을 새로 만들거나 디자인을 크게 바꿀 때는 Skill 도구로 `ui-ux-pro-max:ui-ux-pro-max`와 `frontend-design:frontend-design`을 함께 불러 따른다. 프로젝트에 이미 정한 디자인이 있으면 그것을 먼저 따른다.
   - 두 스킬의 안내가 엇갈리면 `ui-ux-pro-max`를 따른다.
 - 버그나 테스트 실패는 Skill 도구로 `superpowers:systematic-debugging`을 불러 원인부터 찾는다.
 - 끝났다고 말하기 전에 Skill 도구로 `superpowers:verification-before-completion`을 불러 실제로 확인한다.

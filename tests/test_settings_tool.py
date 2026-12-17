@@ -63,10 +63,11 @@ class SettingsToolTest(unittest.TestCase):
 
     def test_model_settings_merge(self):
         mine = {"effortLevel": "low"}
-        self.write({"modelSettings": {"my-model": mine, "claude-opus-5-5": mine}})
+        self.write({"modelSettings": {"my-model": mine, "claude-opus-5-5": {**mine, "maxEffortLevel": "high"}}})
         result = self.apply("modelSettings")["modelSettings"]
         self.assertEqual(result["my-model"], mine)
-        self.assertEqual(result["claude-opus-5-5"], {"effortLevel": "high", "autoCompactWindow": 400000})
+        self.assertEqual(result["claude-opus-5-5"],
+                         {"effortLevel": "high", "maxEffortLevel": "high", "autoCompactWindow": 400000})
         self.assertEqual(result["claude-fable-5-2"], {"effortLevel": "xhigh", "autoCompactWindow": "auto"})
         self.assertEqual(result["claude-sonnet-5-5"], {"effortLevel": "xhigh", "autoCompactWindow": 400000})
 
@@ -91,12 +92,25 @@ class SettingsToolTest(unittest.TestCase):
             "type": "command", "command": f'bash "{script.as_posix()}"', "refreshInterval": 30,
         })
 
+    def test_statusline_default_config_dir(self):
+        home = self.config / "home"
+        script = home / ".claude" / "plugins" / "data" / "statusline-claude-kit" / "statusline-command.sh"
+        script.parent.mkdir(parents=True)
+        script.write_text("exit 0\n")
+        env = {k: v for k, v in os.environ.items() if k != "CLAUDE_CONFIG_DIR"}
+        env.update(HOME=str(home), USERPROFILE=str(home))
+        subprocess.run([sys.executable, str(TOOL), "apply", "statusLine"], env=env, check=True, capture_output=True)
+        settings = json.loads((home / ".claude" / "settings.json").read_text(encoding="utf-8"))
+        self.assertEqual(settings["statusLine"]["command"],
+                         'bash "$HOME/.claude/plugins/data/statusline-claude-kit/statusline-command.sh"')
+
     def test_statusline_missing_script(self):
         self.write({"model": "opus"})
         self.assertIn("새 세션", self.assert_refused("apply", "model", "statusLine"))
 
     def test_broken_json(self):
-        for text in ("{", "[]", '{"modelSettings": "x"}'):
+        for text in ("{", "[]", '{"modelSettings": "x"}', '{"modelSettings": {"claude-opus-5-5": 1}}',
+                     '{"extraKnownMarketplaces": {"claude-kit": null}}'):
             self.file.write_text(text)
             with self.subTest(text=text):
                 self.assert_refused("list")

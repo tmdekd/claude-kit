@@ -1,5 +1,6 @@
 """guidelines 훅 테스트. 임시 설정 폴더만 쓴다."""
 
+import json
 import os
 import subprocess
 import sys
@@ -63,6 +64,14 @@ class HookTest(unittest.TestCase):
         self.assertIn(END.encode(), after)
         self.assertNotIn(b"\n", after.replace(b"\r\n", b""))
 
+    def test_run_replaces_block_in_mixed_endings(self):
+        head, tail = "앞\n중간\r\n".encode(), "뒤\n끝\r\n".encode()
+        self.target.write_bytes(head + f"{START}\r\n옛것\r\n{END}\r\n".encode() + tail)
+        self.run_hook()
+        after = self.target.read_bytes()
+        self.assertTrue(after.startswith(head + START.encode()) and after.endswith(END.encode() + b"\r\n" + tail))
+        self.assertNotIn("옛것".encode(), after)
+
     def test_run_twice_does_not_write(self):
         self.run_hook()
         first = self.target.stat().st_mtime_ns
@@ -72,14 +81,17 @@ class HookTest(unittest.TestCase):
     def test_run_broken_marker_keeps_bytes(self):
         before = f"앞\n{START}\n글".encode()
         self.target.write_bytes(before)
-        self.assertIn("표시 구역", self.run_hook())
+        self.assertIn("표시 구역", json.loads(self.run_hook())["systemMessage"])
         self.assertEqual(self.target.read_bytes(), before)
 
     def test_run_not_utf8_keeps_bytes(self):
         before = "한글".encode("cp949")
         self.target.write_bytes(before)
-        self.assertIn("UTF-8", self.run_hook())
+        self.assertIn("UTF-8", json.loads(self.run_hook())["systemMessage"])
         self.assertEqual(self.target.read_bytes(), before)
+
+    def test_skill_has_plugin_prefix(self):
+        self.assertIn("`ui-ux-pro-max:ui-ux-pro-max`", (PLUGIN / "guidelines.md").read_text(encoding="utf-8"))
 
     def test_no_autowork(self):
         self.assertNotIn("autowork", (PLUGIN / "guidelines.md").read_text(encoding="utf-8"))
