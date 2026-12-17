@@ -1,0 +1,12 @@
+{
+  "name": "kit",
+  "description": "전체 세트: kit-core에 engineering, data, design, productivity, cowork-plugin-management를 더해 17개를 설치합니다",
+  "dependencies": [
+    "kit-core",
+    "engineering@knowledge-work-plugins",
+    "data@knowledge-work-plugins",
+    "design@knowledge-work-plugins",
+    "productivity@knowledge-work-plugins",
+    "cowork-plugin-management@knowledge-work-plugins"
+  ]
+}
