@@ -191,13 +191,13 @@ main push와 이 PC의 설정 변경은 각각 사용자 지시를 받은 뒤에
 - [x] **Step 1:** develop을 main에 `--no-ff`로 병합하고 push
 - [x] **Step 2:** 느린 테스트를 GitHub 주소로 다시 실행(`install_check.py --source tmdekd/claude-kit`) → 종료 코드 0
 - [x] **Step 3:** `~/.claude/settings.json`, `~/.claude/CLAUDE.md`, 지울 파일을 `~/backup/claude-kit-migration-<날짜>/`에 복사
-- [ ] **Step 4:** README의 옮기기 절차를 그대로 따름. 절차가 틀리면 README를 고침
-- [ ] **Step 5: 설정 확인.** 옮기기 전후 settings.json을 비교해 고른 항목, 지우기로 한 항목, 플러그인 설치가 더한 항목 말고는 같음. 표시 구역 밖에 같은 지침이 남아 있지 않음
+- [x] **Step 4:** README의 옮기기 절차를 그대로 따름. 절차가 틀리면 README를 고침
+- [x] **Step 5: 설정 확인.** 옮기기 전후 settings.json을 비교해 고른 항목, 지우기로 한 항목, 플러그인 설치가 더한 항목 말고는 같음. 표시 구역 밖에 같은 지침이 남아 있지 않음
 - [x] **Step 6: 실제 LLM 확인 (느림).** 새 세션 `claude -p`로 아래를 3번씩 실행. 합격선은 매회 모두 맞음(6번 중 6번)
   - 입력 `What is a git branch? One sentence.` → 답이 한국어
   - 입력 `전역 지침에서 기능 브랜치 이름 형식만 답해` → `feature/`가 들어 있음
-- [ ] **Step 7: 화면 확인 (사용자와 함께).** 새 세션에서 상태줄과 진행 상황 패널이 한 번씩 보이고, 스킬 목록에 `eli5`·`ui-ux-pro-max`가 하나씩 있고 `autowork`가 없음. `/settings:apply`에서 아무것도 고르지 않으면 settings.json이 그대로임
-- [ ] **Step 8:** ROADMAP 3단계 완료. PLAN.md를 `docs/plans/<날짜>_claude-kit-마켓플레이스.md`로 옮김
+- [x] **Step 7: 화면 확인 (사용자와 함께).** 새 세션에서 상태줄과 진행 상황 패널이 한 번씩 보이고, 스킬 목록에 `eli5`·`ui-ux-pro-max`가 하나씩 있고 `autowork`가 없음. `/settings:apply`에서 아무것도 고르지 않으면 settings.json이 그대로임
+- [x] **Step 8:** ROADMAP 3단계 완료. PLAN.md를 `docs/plans/<날짜>_claude-kit-마켓플레이스.md`로 옮김
 
 ## 테스트 요약
 
