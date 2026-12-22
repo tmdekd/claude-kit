@@ -93,16 +93,16 @@ claude-kit/
 ```
 
 - 진행 패널: `marketplace.json`의 항목이 공개 레포 `tmdekd/cc-progress-panel`을 `github` 소스로 가리킨다. claude-kit에 복사하지 않는다. 그 레포 main의 내용이 지금 `mods/progress-panel/`과 같음을 확인했다(2026-12-11).
-- `kit-core`의 `dependencies` (12개)
+- `kit-core`의 `dependencies` (11개)
   - claude-kit 플러그인 6개: guidelines, settings, statusline, eli5, ui-ux-pro-max, progress-panel
-  - 외부 플러그인 6개
+  - 외부 플러그인 5개 (`frontend-design`은 `ui-ux-pro-max`와 역할이 겹쳐 2026-12-22에 뺌)
 
     | 플러그인 | 마켓플레이스 (레포) |
     |---|---|
     | superpowers | superpowers-marketplace (`obra/superpowers-marketplace`) |
     | andrej-karpathy-skills | karpathy-skills (`forrestchang/andrej-karpathy-skills`) |
-    | mattpocock-skills, frontend-design, commit-commands, security-guidance | claude-plugins-official (`anthropics/claude-plugins-official`) |
-- `kit`의 `dependencies`: `kit-core`와 아래 5개 (모두 17개)
+    | mattpocock-skills, commit-commands, security-guidance | claude-plugins-official (`anthropics/claude-plugins-official`) |
+- `kit`의 `dependencies`: `kit-core`와 아래 5개 (모두 16개)
   - engineering, data, design, productivity, cowork-plugin-management
   - 마켓플레이스는 knowledge-work-plugins(`anthropics/knowledge-work-plugins`, Apache-2.0)다. claude-plugins-official에도 `data`가 있지만 다른 플러그인(Astronomer)이므로 쓰지 않는다.
   - Slack, Figma 같은 외부 서비스 연결이 함께 들어온다(중복 포함 36개). README에 적는다.
@@ -181,7 +181,7 @@ PC마다 같은 절차를 따른다. 이 절차를 claude-kit README의 "옛 cla
 - 플러그인 이름, 폴더 이름, 스킬 문구
 - 테스트 방법. 다만 아래는 포함한다.
   - `claude plugin validate` 통과
-  - 임시 설정 폴더에 `kit-core`를 설치하면 12개, `kit`을 설치하면 17개가 모두 설치됨
+  - 임시 설정 폴더에 `kit-core`를 설치하면 11개, `kit`을 설치하면 16개가 모두 설치됨
   - 설정 도우미가 고르지 않은 키를 바꾸지 않음
   - 지침 훅이 표시 구역 밖을 바꾸지 않음(파일 없음, 구역 없음, 구역 있음 세 경우)
   - 다른 마켓플레이스의 dependency가 그 마켓플레이스를 미리 추가하지 않아도 설치되는지. 미리 추가해야 하면 README와 설정 도우미에 그 단계를 넣는다.
