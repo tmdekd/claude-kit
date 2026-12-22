@@ -41,9 +41,10 @@ winget install Python.Python.3.12
 
 | 세트 | 들어 있는 것 |
 |---|---|
-| `kit-core` (12개) | 아래 표의 플러그인 6개, `superpowers`, `andrej-karpathy-skills`, `mattpocock-skills`, `frontend-design`, `commit-commands`, `security-guidance` |
-| `kit` (17개) | `kit-core` + `engineering`, `data`, `design`, `productivity`, `cowork-plugin-management` |
+| `kit-core` (11개) | 아래 표의 플러그인 6개, `superpowers`, `andrej-karpathy-skills`, `mattpocock-skills`, `commit-commands`, `security-guidance` |
+| `kit` (16개) | `kit-core` + `engineering`, `data`, `design`, `productivity`, `cowork-plugin-management` |
 
+- `claude plugin list`에 `engineering`, `data`, `design`, `productivity`, `cowork-plugin-management`가 `@synced`로 있으면 이미 계정에서 들어온 것이므로 `kit-core`를 설치하세요.
 - `kit`에는 Slack, Figma 같은 외부 서비스 연결이 36개(중복 포함) 들어옵니다. 쓰지 않으면 `kit-core`를 설치하세요.
 - 세트로 설치한 플러그인은 하나만 끌 수 없습니다. 일부만 원하면 세트 대신 하나씩 설치하세요. 예: `claude plugin install eli5@claude-kit`
 
@@ -101,7 +102,7 @@ Claude가 따를 순서:
 1. `~/.claude/settings.json`, `~/.claude/CLAUDE.md`와 아래 "지울 것"을 `~/backup/claude-kit-migration-<날짜>/`에 복사
 2. 위 "설치" 1번대로 `kit-core` 설치. `claude plugin list`에 `engineering`, `data`, `design`, `productivity`, `cowork-plugin-management`가 `@synced`로 없으면 `kit` 설치
 3. `~/.claude/CLAUDE.md`의 옛 전역 지침을 새 지침으로 교체 (지침이 두 벌이 되지 않게 바로 함)
-   - [새 지침](plugins/guidelines/guidelines.md)과 같은 내용과 조금 다른 옛 문장(`/autowork`, `ui-ux-pro-max` 이름)만 지우고, 직접 더한 내용은 남김
+   - [새 지침](plugins/guidelines/guidelines.md)과 같은 내용과 조금 다른 옛 문장(`/autowork`, `ui-ux-pro-max`와 `frontend-design`을 부르는 문장)만 지우고, 직접 더한 내용은 남김
    - `claude plugin list --json`에서 `guidelines@claude-kit`의 `installPath`를 찾아 `python "<installPath>/scripts/sync_guidelines.py"` 실행
    - 표시 구역이 하나만 있고, 직접 더한 내용이 남아 있는지 확인
 4. `settings.json`의 `env.CLAUDE_CODE_PLUGIN_DIRS`에서 `~/.claude/mods/progress-panel`만 뺌. 남는 폴더가 없으면 키를 지움 (옛 패널이 켜져 있으면 새 패널이 가려짐)

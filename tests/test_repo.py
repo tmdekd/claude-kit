@@ -21,7 +21,6 @@ KIT_CORE = OWN + [
     "superpowers@superpowers-marketplace",
     "andrej-karpathy-skills@karpathy-skills",
     "mattpocock-skills@claude-plugins-official",
-    "frontend-design@claude-plugins-official",
     "commit-commands@claude-plugins-official",
     "security-guidance@claude-plugins-official",
 ]
