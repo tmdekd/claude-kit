@@ -93,8 +93,10 @@ class HookTest(unittest.TestCase):
     def test_skill_has_plugin_prefix(self):
         self.assertIn("`ui-ux-pro-max:ui-ux-pro-max`", (PLUGIN / "guidelines.md").read_text(encoding="utf-8"))
 
-    def test_no_autowork(self):
-        self.assertNotIn("autowork", (PLUGIN / "guidelines.md").read_text(encoding="utf-8"))
+    def test_no_excluded_skills(self):
+        body = (PLUGIN / "guidelines.md").read_text(encoding="utf-8")
+        for name in ("autowork", "frontend-design"):
+            self.assertNotIn(name, body)
 
 
 if __name__ == "__main__":

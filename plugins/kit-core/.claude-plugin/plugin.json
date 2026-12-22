@@ -1,6 +1,6 @@
 {
   "name": "kit-core",
-  "description": "기본 세트: 지침, 설정 도우미, 상태줄, 진행 패널, 스킬 등 12개를 한 번에 설치합니다",
+  "description": "기본 세트: 지침, 설정 도우미, 상태줄, 진행 패널, 스킬 등 11개를 한 번에 설치합니다",
   "dependencies": [
     "guidelines",
     "settings",
@@ -11,7 +11,6 @@
     "superpowers@superpowers-marketplace",
     "andrej-karpathy-skills@karpathy-skills",
     "mattpocock-skills@claude-plugins-official",
-    "frontend-design@claude-plugins-official",
     "commit-commands@claude-plugins-official",
     "security-guidance@claude-plugins-official"
   ]
