@@ -57,6 +57,28 @@ winget install Python.Python.3.12
 | `ui-ux-pro-max` | 화면 디자인 자료 검색 ([원본](https://github.com/nextlevelbuilder/ui-ux-pro-max-skill), MIT) |
 | `progress-panel` | 작업 단계를 보여 주는 [진행 상황 패널](https://github.com/tmdekd/cc-progress-panel) |
 
+## 선택 설치
+
+세트에는 없습니다. 필요한 것만 설치하세요.
+
+- `humanize-korean`: AI가 쓴 한글을 자연스럽게 다듬기 ([원본](https://github.com/epoko77-ai/im-not-ai))
+
+  ```powershell
+  claude plugin marketplace add epoko77-ai/im-not-ai
+  claude plugin install humanize-korean@im-not-ai
+  ```
+
+- `codex`: OpenAI Codex에 일 맡기기 ([원본](https://github.com/openai/codex-plugin-cc)). Codex CLI가 필요하고, 설치한 뒤 `/codex:setup`으로 확인
+
+  ```powershell
+  claude plugin marketplace add openai/codex-plugin-cc
+  claude plugin install codex@openai-codex
+  ```
+
+- Claude in Chrome: Claude가 Chrome을 직접 조작 ([공식 안내](https://code.claude.com/docs/en/chrome)). 유료 요금제 계정으로 로그인해야 함
+  1. [Chrome 확장](https://chromewebstore.google.com/detail/claude/fcoeoabgfenejglbffodgkkbkcdhcgfn) 설치
+  2. `claude --chrome`으로 실행하고 `/chrome`에서 연결 확인 (늘 켜 두는 것도 여기서 고름. 컨텍스트를 더 씀)
+
 ## guidelines를 설치하면
 
 - Claude가 [이 지침](plugins/guidelines/guidelines.md)을 따릅니다. 한국어로 답하고, 정해진 Git 브랜치·계획 문서 규칙을 지킵니다.
