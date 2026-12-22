@@ -68,7 +68,14 @@ winget install Python.Python.3.12
   claude plugin install humanize-korean@im-not-ai
   ```
 
-- `codex`: OpenAI Codex에 일 맡기기 ([원본](https://github.com/openai/codex-plugin-cc)). Codex CLI가 필요하고, 설치한 뒤 `/codex:setup`으로 확인
+  `python3` 명령을 씀. `python3 --version`이 실패하면 `python.exe`를 같은 폴더에 `python3.exe`로 복사
+
+  ```powershell
+  $py = (Get-Command python).Source
+  Copy-Item $py (Join-Path (Split-Path $py) python3.exe)
+  ```
+
+- `codex`: OpenAI Codex에 일 맡기기 ([원본](https://github.com/openai/codex-plugin-cc)). Node.js 18.18 이상(`winget install OpenJS.NodeJS.LTS`)과 Codex CLI(`npm install -g @openai/codex`)가 필요하고, 설치한 뒤 `/codex:setup`으로 확인
 
   ```powershell
   claude plugin marketplace add openai/codex-plugin-cc
