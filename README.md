@@ -135,7 +135,7 @@ Claude가 따를 순서:
    - `claude plugin list --json`에서 `guidelines@claude-kit`의 `installPath`를 찾아 `python "<installPath>/scripts/sync_guidelines.py"` 실행
    - 표시 구역이 하나만 있고, 직접 더한 내용이 남아 있는지 확인
 4. `settings.json`의 `env.CLAUDE_CODE_PLUGIN_DIRS`에서 `~/.claude/mods/progress-panel`만 뺌. 남는 폴더가 없으면 키를 지움 (옛 패널이 켜져 있으면 새 패널이 가려짐)
-5. 사용자가 새 세션을 열고 `/settings:apply`에서 상태줄 연결을 고름
+5. 사용자가 새 세션을 열고 `/settings:apply`에서 상태줄 연결과 자동 업데이트 3개(`claude-kit`, `superpowers-marketplace`, `karpathy-skills`)를 고름. 이미 켜진 것은 목록에 안 나옴
 6. 사용자가 새 세션을 열어 지침, 패널, 상태줄, `/eli5:eli5`가 동작하는지 확인. 문제가 있으면 백업한 파일로 되돌림
 7. 지울 목록을 사용자에게 보여 주고 확인받은 뒤 삭제. 새 세션에서 스킬이 한 번씩만 보이는지 확인
 
