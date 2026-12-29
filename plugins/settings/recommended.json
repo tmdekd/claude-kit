@@ -11,17 +11,17 @@
   },
   {
     "id": "modelSettings",
-    "label": "모델별 노력과 자동 압축 크기",
+    "label": "모델별 노력과 자동 압축 크기 (최신 버전에만 적용, 버전별로 저장한 값이 있으면 그 값이 우선)",
     "value": {
-      "claude-opus-5-5": {
+      "opus": {
         "effortLevel": "high",
         "autoCompactWindow": 400000
       },
-      "claude-fable-5-2": {
+      "fable": {
         "effortLevel": "xhigh",
         "autoCompactWindow": "auto"
       },
-      "claude-sonnet-5-5": {
+      "sonnet": {
         "effortLevel": "xhigh",
         "autoCompactWindow": 400000
       }

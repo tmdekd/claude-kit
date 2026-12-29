@@ -18,6 +18,7 @@ settings="${CLAUDE_CONFIG_DIR:-$HOME/.claude}/settings.json"
 IFS=$'\x1f' read -r model effort workspace_dir git_worktree git_branch context_pct tok_in tok_max rl_5h rl_7d acw reset_5h reset_7d <<< "$(
   jq -r --rawfile cfg "$settings" '($cfg | fromjson? // {}) as $s
   | (.model.id // "" | sub("\\[1m\\]$"; "") | sub("-[0-9]{8}$"; "")) as $m
+  | ($m | split("-")[1] // "") as $alias  # claude-opus-5-6 -> opus. 별칭은 최신 버전에만 적용되지만 여기서는 구분하지 못함
   | [
     (.model.display_name // "Unknown"),
     (.effort.level // ""),
@@ -29,7 +30,7 @@ IFS=$'\x1f' read -r model effort workspace_dir git_worktree git_branch context_p
     (.context_window.context_window_size // ""),
     (.rate_limits.five_hour.used_percentage // ""),
     (.rate_limits.seven_day.used_percentage // ""),
-    ($s.modelSettings[$m].autoCompactWindow // $s.autoCompactWindow // ""),
+    ($s.modelSettings[$m].autoCompactWindow // $s.modelSettings[$alias].autoCompactWindow // $s.autoCompactWindow // ""),
     (.rate_limits.five_hour.resets_at // ""),
     (.rate_limits.seven_day.resets_at // "")
   ] | map(tostring) | join("\u001f")' <<< "$input" | tr -d '\r'
