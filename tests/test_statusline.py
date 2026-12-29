@@ -86,6 +86,24 @@ class ConfigDirTest(unittest.TestCase):
                                  capture_output=True, text=True, encoding="utf-8", check=True).stdout
         self.assertIn("8k/400k", out)
 
+    def test_model_alias(self):
+        # 버전 이름의 값이 먼저이고, 없으면 별칭의 값을 쓴다
+        cases = [
+            ({"opus": {"autoCompactWindow": 300000}}, "8k/300k"),
+            ({"opus": {"autoCompactWindow": 300000}, "claude-opus-5-6": {"effortLevel": "low"}}, "8k/300k"),
+            ({"opus": {"autoCompactWindow": 300000}, "claude-opus-5-6": {"autoCompactWindow": "auto"}}, "8k/auto"),
+            ({"sonnet": {"autoCompactWindow": 300000}}, "8k/auto"),
+        ]
+        for settings, expected in cases:
+            with self.subTest(settings=settings), tempfile.TemporaryDirectory() as tmp:
+                (Path(tmp) / "settings.json").write_text(json.dumps({"modelSettings": settings}))
+                data = {"model": {"id": "claude-opus-5-6[1m]", "display_name": "M"}, "cwd": tmp,
+                        "context_window": {"total_input_tokens": 8200}}
+                env = dict(os.environ, HOME=str(Path(tmp) / "home"), CLAUDE_CONFIG_DIR=tmp)
+                out = subprocess.run([BASH, str(SCRIPT)], input=json.dumps(data), env=env,
+                                     capture_output=True, text=True, encoding="utf-8", check=True).stdout
+                self.assertIn(expected, out)
+
 
 class CopyHookTest(unittest.TestCase):
     def setUp(self):
