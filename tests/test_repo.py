@@ -19,7 +19,6 @@ def git(*args):
 OWN = ["guidelines", "settings", "statusline", "eli5", "ui-ux-pro-max", "progress-panel"]
 KIT_CORE = OWN + [
     "superpowers@superpowers-marketplace",
-    "andrej-karpathy-skills@karpathy-skills",
     "mattpocock-skills@claude-plugins-official",
     "commit-commands@claude-plugins-official",
     "security-guidance@claude-plugins-official",
@@ -42,7 +41,7 @@ class MarketplaceTest(unittest.TestCase):
         market = read_json(ROOT / ".claude-plugin" / "marketplace.json")
         self.assertEqual(market["name"], "claude-kit")
         self.assertCountEqual(market["allowCrossMarketplaceDependenciesOn"], [
-            "superpowers-marketplace", "karpathy-skills", "claude-plugins-official", "knowledge-work-plugins"])
+            "superpowers-marketplace", "claude-plugins-official", "knowledge-work-plugins"])
         sources = {p["name"]: p["source"] for p in market["plugins"]}
         expected = {p.name: f"./plugins/{p.name}" for p in PLUGINS.iterdir()}
         expected["progress-panel"] = {"source": "github", "repo": "tmdekd/cc-progress-panel"}

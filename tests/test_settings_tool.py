@@ -10,7 +10,7 @@ from pathlib import Path
 
 TOOL = Path(__file__).resolve().parents[1] / "plugins" / "settings" / "scripts" / "settings_tool.py"
 IDS = ["model", "effortLevel", "modelSettings", "advisorModel", "autoUpdate:claude-kit",
-       "autoUpdate:superpowers-marketplace", "autoUpdate:karpathy-skills", "statusLine"]
+       "autoUpdate:superpowers-marketplace", "statusLine"]
 
 
 class SettingsToolTest(unittest.TestCase):
@@ -74,12 +74,12 @@ class SettingsToolTest(unittest.TestCase):
     def test_auto_update_keeps_source(self):
         mine = {"source": {"source": "directory", "path": "D:/kit"}}
         self.write({"extraKnownMarketplaces": {"claude-kit": mine, "other": mine}})
-        result = self.apply("autoUpdate:claude-kit", "autoUpdate:karpathy-skills")["extraKnownMarketplaces"]
+        result = self.apply("autoUpdate:claude-kit", "autoUpdate:superpowers-marketplace")["extraKnownMarketplaces"]
         self.assertEqual(result, {
             "claude-kit": {**mine, "autoUpdate": True},
             "other": mine,
-            "karpathy-skills": {
-                "source": {"source": "github", "repo": "forrestchang/andrej-karpathy-skills"},
+            "superpowers-marketplace": {
+                "source": {"source": "github", "repo": "obra/superpowers-marketplace"},
                 "autoUpdate": True,
             },
         })

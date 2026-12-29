@@ -17,8 +17,7 @@ sys.path.insert(0, str(ROOT))
 from tests.test_repo import KIT, KIT_CORE  # noqa: E402
 
 CLAUDE = shutil.which("claude")
-CORE_MARKETS = ["obra/superpowers-marketplace", "forrestchang/andrej-karpathy-skills",
-                "anthropics/claude-plugins-official"]
+CORE_MARKETS = ["obra/superpowers-marketplace", "anthropics/claude-plugins-official"]
 
 
 def claude(*args, config=None):
