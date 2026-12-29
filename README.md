@@ -21,7 +21,6 @@ winget install Python.Python.3.12
 
    ```powershell
    claude plugin marketplace add obra/superpowers-marketplace
-   claude plugin marketplace add forrestchang/andrej-karpathy-skills
    claude plugin marketplace add anthropics/claude-plugins-official
    claude plugin marketplace add tmdekd/claude-kit
    claude plugin install kit-core@claude-kit
@@ -41,8 +40,8 @@ winget install Python.Python.3.12
 
 | 세트 | 들어 있는 것 |
 |---|---|
-| `kit-core` (11개) | 아래 표의 플러그인 6개, `superpowers`, `andrej-karpathy-skills`, `mattpocock-skills`, `commit-commands`, `security-guidance` |
-| `kit` (16개) | `kit-core` + `engineering`, `data`, `design`, `productivity`, `cowork-plugin-management` |
+| `kit-core` (10개) | 아래 표의 플러그인 6개, `superpowers`, `mattpocock-skills`, `commit-commands`, `security-guidance` |
+| `kit` (15개) | `kit-core` + `engineering`, `data`, `design`, `productivity`, `cowork-plugin-management` |
 
 - `claude plugin list`에 `engineering`, `data`, `design`, `productivity`, `cowork-plugin-management`가 `@synced`로 있으면 이미 계정에서 들어온 것이므로 `kit-core`를 설치하세요.
 - `kit`에는 Slack, Figma 같은 외부 서비스 연결이 36개(중복 포함) 들어옵니다. 쓰지 않으면 `kit-core`를 설치하세요.
@@ -88,7 +87,7 @@ winget install Python.Python.3.12
 
 ## guidelines를 설치하면
 
-- Claude가 [이 지침](plugins/guidelines/guidelines.md)을 따릅니다. 한국어로 답하고, 정해진 Git 브랜치·계획 문서 규칙을 지킵니다.
+- Claude가 [이 지침](plugins/guidelines/guidelines.md)을 따릅니다. 한국어로 답하고, 정해진 계획·구현·검증·Git 안전 규칙을 지킵니다.
 - `~/.claude/CLAUDE.md`에서 `<!-- claude-kit:guidelines start -->`와 `end` 표시 사이만 바꿉니다. 직접 쓴 내용은 그대로 둡니다.
 - 표시 사이를 고치면 다음 세션에서 되돌아갑니다. 내 지침은 표시 밖에 쓰세요.
 
@@ -131,11 +130,11 @@ Claude가 따를 순서:
 1. `~/.claude/settings.json`, `~/.claude/CLAUDE.md`와 아래 "지울 것"을 `~/backup/claude-kit-migration-<날짜>/`에 복사
 2. 위 "설치" 1번대로 `kit-core` 설치. `claude plugin list`에 `engineering`, `data`, `design`, `productivity`, `cowork-plugin-management`가 `@synced`로 없으면 `kit` 설치
 3. `~/.claude/CLAUDE.md`의 옛 전역 지침을 새 지침으로 교체 (지침이 두 벌이 되지 않게 바로 함)
-   - [새 지침](plugins/guidelines/guidelines.md)과 같은 내용과 조금 다른 옛 문장(`/autowork`, `ui-ux-pro-max`와 `frontend-design`을 부르는 문장과 그 아래 "두 스킬의 안내가 엇갈리면" 문장)만 지우고, 직접 더한 내용은 남김
+   - [2026-12-29 이전 지침](https://github.com/tmdekd/claude-kit/blob/f4c2431/plugins/guidelines/guidelines.md)이나 [새 지침](plugins/guidelines/guidelines.md)과 같은 내용과 조금 다른 옛 문장(`/autowork`, `ui-ux-pro-max`와 `frontend-design`을 부르는 문장과 그 아래 "두 스킬의 안내가 엇갈리면" 문장)만 지우고, 직접 더한 내용은 남김
    - `claude plugin list --json`에서 `guidelines@claude-kit`의 `installPath`를 찾아 `python "<installPath>/scripts/sync_guidelines.py"` 실행
    - 표시 구역이 하나만 있고, 직접 더한 내용이 남아 있는지 확인
 4. `settings.json`의 `env.CLAUDE_CODE_PLUGIN_DIRS`에서 `~/.claude/mods/progress-panel`만 뺌. 남는 폴더가 없으면 키를 지움 (옛 패널이 켜져 있으면 새 패널이 가려짐)
-5. 사용자가 새 세션을 열고 `/settings:apply`에서 상태줄 연결과 자동 업데이트 3개(`claude-kit`, `superpowers-marketplace`, `karpathy-skills`)를 고름. 이미 켜진 것은 목록에 안 나옴
+5. 사용자가 새 세션을 열고 `/settings:apply`에서 상태줄 연결과 자동 업데이트 2개(`claude-kit`, `superpowers-marketplace`)를 고름. 이미 켜진 것은 목록에 안 나옴
 6. 사용자가 새 세션을 열어 지침, 패널, 상태줄, `/eli5:eli5`가 동작하는지 확인. 문제가 있으면 백업한 파일로 되돌림
 7. 지울 목록을 사용자에게 보여 주고 확인받은 뒤 삭제. 새 세션에서 스킬이 한 번씩만 보이는지 확인
 

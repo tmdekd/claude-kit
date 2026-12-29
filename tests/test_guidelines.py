@@ -95,7 +95,7 @@ class HookTest(unittest.TestCase):
 
     def test_no_excluded_skills(self):
         body = (PLUGIN / "guidelines.md").read_text(encoding="utf-8")
-        for name in ("autowork", "frontend-design"):
+        for name in ("autowork", "frontend-design", "karpathy"):
             self.assertNotIn(name, body)
 
 

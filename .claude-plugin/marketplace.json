@@ -6,7 +6,6 @@
   "description": "Claude Code 세팅 모음 (Windows)",
   "allowCrossMarketplaceDependenciesOn": [
     "superpowers-marketplace",
-    "karpathy-skills",
     "claude-plugins-official",
     "knowledge-work-plugins"
   ],
