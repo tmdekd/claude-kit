@@ -18,7 +18,7 @@ settings="${CLAUDE_CONFIG_DIR:-$HOME/.claude}/settings.json"
 IFS=$'\x1f' read -r model effort workspace_dir git_worktree git_branch context_pct tok_in tok_max rl_5h rl_7d acw reset_5h reset_7d <<< "$(
   jq -r --rawfile cfg "$settings" '($cfg | fromjson? // {}) as $s
   | (.model.id // "" | sub("\\[1m\\]$"; "") | sub("-[0-9]{8}$"; "")) as $m
-  | ($m | split("-")[1] // "") as $alias  # claude-opus-5-6 -> opus
+  | ($m | split("-")[1] // "") as $alias  # claude-opus-5-6 -> opus. 별칭은 최신 버전에만 적용되지만 여기서는 구분하지 못함
   | [
     (.model.display_name // "Unknown"),
     (.effort.level // ""),

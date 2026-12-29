@@ -11,7 +11,7 @@
   },
   {
     "id": "modelSettings",
-    "label": "모델별 노력과 자동 압축 크기",
+    "label": "모델별 노력과 자동 압축 크기 (최신 버전에만 적용, 버전별로 저장한 값이 있으면 그 값이 우선)",
     "value": {
       "opus": {
         "effortLevel": "high",
