@@ -63,13 +63,13 @@ class SettingsToolTest(unittest.TestCase):
 
     def test_model_settings_merge(self):
         mine = {"effortLevel": "low"}
-        self.write({"modelSettings": {"my-model": mine, "claude-opus-5-5": {**mine, "maxEffortLevel": "high"}}})
+        self.write({"modelSettings": {"my-model": mine, "opus": {**mine, "maxEffortLevel": "high"}}})
         result = self.apply("modelSettings")["modelSettings"]
         self.assertEqual(result["my-model"], mine)
-        self.assertEqual(result["claude-opus-5-5"],
+        self.assertEqual(result["opus"],
                          {"effortLevel": "high", "maxEffortLevel": "high", "autoCompactWindow": 400000})
-        self.assertEqual(result["claude-fable-5-2"], {"effortLevel": "xhigh", "autoCompactWindow": "auto"})
-        self.assertEqual(result["claude-sonnet-5-5"], {"effortLevel": "xhigh", "autoCompactWindow": 400000})
+        self.assertEqual(result["fable"], {"effortLevel": "xhigh", "autoCompactWindow": "auto"})
+        self.assertEqual(result["sonnet"], {"effortLevel": "xhigh", "autoCompactWindow": 400000})
 
     def test_auto_update_keeps_source(self):
         mine = {"source": {"source": "directory", "path": "D:/kit"}}
